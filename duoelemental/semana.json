@@ -1,6 +1,83 @@
 {
-  "semana": "2026-W47",
-  "titulo": "Desagüe de mediodía",
-  "autor": "jmorher1009",
-  "codigo": "DE1-q1bKTFGyUlDKSS1LzYk3slDSUVDKS8xNBYm5pBYnph_ekwoSK88vygErzMvPzwMJlCQWpaeWhGTmpganJufnpRQDJY1NQRKZOakgTrSSMgEAMoauavTwglE1xKopQhZOIs8ce7dwEMcHDPT0coBsRzAAMoOcqBfvsUBFyRmJeXmpOZBUqUcAgEwdVTOy1RiCAZAGso3AQM-IqnaBUmVxZnoeJEkW5OcDE2dsLQA"
+  "version": "1.4.0",
+  "semanas": [
+    {
+      "semana": "2026-W47",
+      "titulo": "Desagüe de mediodía",
+      "autor": "jmorher1009",
+      "codigo": "DE1-q1bKTFGyUlDKSS1LzYk3slDSUVDKS8xNBYm5pBYnph_ekwoSK88vygErzMvPzwMJlCQWpaeWhGTmpganJufnpRQDJY1NQRKZOakgTrSSMgEAMoauavTwglE1xKopQhZOIs8ce7dwEMcHDPT0coBsRzAAMoOcqBfvsUBFyRmJeXmpOZBUqUcAgEwdVTOy1RiCAZAGso3AQM-IqnaBUmVxZnoeJEkW5OcDE2dsLQA"
+    },
+    {
+      "semana": "2026-W50",
+      "titulo": "Relevo",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VVNT8MwDP0v5lqitd2pEheQOHEqSBwQh6x1P6Q0CUm6aZr233HWFAbayiYhxGFWVfklL69J7dgbaEvIoOitUx1EIHmHhHMUuFSEV8oITyj5ShJ03NTontoOH7FQsrSQxcmMzWimFUjoBa5-MFL5OwqbtAul3nNuBjtAWXzlTqqQmX3K_TNj2s_Qiy1Hx9tbfns0jA-DnRrp1wiKhkuJYpeC0z-AMZK8UP4LJR6dhLF0sCnKCSqHKLF_4mE--SCl52_3GIVSsFNLND4BN2M2UnWMQFWVRUfDvk7O2YyYViNSVZ37wtlKWuU8rLiwGIHuhcB1gNtoTyz5TbH0m9h1eq7a563L-6H4-_VtLYNrmrVrOsg2oNG0imR2naLXwdENt7jztwR4GZY1WNbYqDrABY7SNTWp4BYGUXvlylDbyoAiZKk3ubDxcAiKuB9X-m48tP-SCNLbdw"
+    },
+    {
+      "semana": "2026-W51",
+      "titulo": "Semillero",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VVNT4QwEP0v4xWbBT2ReFATT552TYwxHlgYoElpm7ZoCOG_O4WyS_awZuNHTPSd3gwzry0Mrz3wAlLIW-tUAxHIrEGKN9hwIdAoSr0pI3yNVEpS6DJToXvgDW4wV7KwkMbJiq3oCRdI0TOcfQBS-bkSdhR_veRqwgE9VDH73u3pC909dt0u9bRga3bDFp_xeoKn9xNO-NIvEeR1JiWKcQSP74sxkvwv-R0l8QRPkwnfvJd4x5IvXYhGsFGvaPwA9vM0kjtGoMrSoqO098nzC7aiUqsRyVYvvXNySW3Oh2UmLEagW3LfLoRDtFBLPq22_1PW7WTYvp9XMlBTd65uIO1Bo-GKZEZ3b3Ugus4sjnygICtCW41FhbWqQrjFWbqiuyXQ3CBqr1waum1SoLdq6T5xYePhEDGLfV7p2_nQfiURpId3"
+    },
+    {
+      "semana": "2026-W52",
+      "titulo": "Desagüe doble",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VRBTsMwEPwKWq6VVUc95QiIBxQkKiEOTrLYlhzb2EkRqvozbnyMTewGEFDKhQvd0-x6MuPIq9mAbqCEuo-da2EGVrRI_QVGIV-e8aRxlUGaP7pgBmIQ2lLbiSCxu9YtXmHtbBOh5MWczelEG6TuFk5_KFL5OwrbW0fKbynV15TwvcrlDfPTyLP1hB-W7OzdM65SfcIHvfTdDGolrEUzruD-v2OMJI-Uf0Xh04SzYsLFRxWeKh2lOtyIVrB1awzDAr6t47JPqUiTqKXNMKinTrVQbsBj0I7ydYzQ3mfglYg44i01osmfKWwkKidzW-FOWlKK73wDoh-U7wPlegl09Uih3UG5GJSjRyQ7zvgwd_48XZO8yMlk6e0r"
+    },
+    {
+      "semana": "2026-W53",
+      "titulo": "Abejorros",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VXbTsMwDP0X81pFW7W99A2Q-ICBxKSJh6x106A0iZIUmKb9O06XjV2kcUdIkL0cO8dnceLaS5AVFFB2PpgWMtC8RbLP53hvnDOeXI_GqcjxnfYYyBG4ExhuZIvXWBpdeSiG-YANaEcqJGsGZ68sUvk5Cju5_gDFbdH8mCK2m4LtrgMKP0DvUrm6ZZY2bO-KKEE2YRfs8Bmn0-kRestL32VQNlxrVH0Jnr4jxkjyn_I7KMOtL_9OyrD_rQn5PuuLMqISbM0DuliAy001UnfMwNR1bJ7FLPbJERsQ01tE6quj2DilpqgQzZorjxnYTilcJHOV7YjlnxV7-U4m3bpdx3gpdIKuWYSmhWIJFp00JNP39s4mYBvusccrMniVwhqsBDZGJHOOuL6F6ikdq1okgXTWnI1puHAZonu8r_uxMPpbQYMsnaB0iDamUTsabQXQA3oaXSHpJjkqieg39nJzwTEtlfJYPQM"
+    },
+    {
+      "semana": "2027-W01",
+      "titulo": "Faroles de Año Nuevo",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VTBSsQwEP2VMl6XsFs85abCHj2sgoJ46LbTJNAmIWlX7LIf5Tf4Y07aFBW1uouIgu_0Jnl989oOswVVAIe89Y2pYQY6q5HqZeZMhT4pMDl5fDDJeYsbQ9d3xlVBr5WQDdVN5gQ2l6rGC8yNLjzwRTpnc7pR9DzwGzj6BOTycxI2iT8jKdmKnU5KvuGl1x9J3Ei67mtxX0qWVyF-N4BY-UYScT3goD99O4NcZlpj1Y_gdC7GyPJfsqck_R1Z0vQwlwVbDCCWvi_ZO8srCY1gbTbowgA-j-OqHbYinXgldKRO3jeyBr4Fi04ZWrD9Cm1tJFZmHnu-oyIr4mMSC4HSiFiucbQWtM3Hvg7RBufS0X7nQNE9Le0G-HFw9haR2tFXCOfGng0xqRd1qqL17gk"
+    },
+    {
+      "semana": "2027-W02",
+      "titulo": "Ojos que no ven",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VVRS8MwEP4r5XwtYZM99VHBh70IU1AQH7r2mmSkSUzSySj9715qxpTpZDCGiBcK9yXffWmS464HWUMBVeeDaSEHXbZI-HZlfPbSYaZNtkZNC6_GqcjUkotAOJSOY7iXLd5hZXTtoZheTtiEVqRCQk9w8YORyvko7KD9fYqjb3mUCt-nrFaMzeffUj4uRepnys3Dl9tYxhf2aveMj3t2zEs_51CJUmtUYwoeviPGSPKf8nsp0_NQpuM41YkoBVuzRhcTsN9mI1XHHEzTeAw0HevkjE2I6S0ildVZLJxSU1SIsCmVxxxspxRuEhx2qb3o3itsjJdcJ9eJTRAtFD1YdNKQzFiOO5scK0qPoz8QKOsUJrDmKAxPcIlbaU49IbmVQ7RRuXHUJQqga_DUAEL68XQIusQ4b-z19sxxJ5Wkhzc"
+    },
+    {
+      "semana": "2027-W03",
+      "titulo": "La zarza",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VXfS8MwEP5X5HwtoWsnSB8VfPJpCg6GD1l7_QFpEpJW2cb-d--2VAfT6RTFh4USvst9-dprLncraArIIO99Z1qIQMsWyb6VZ0vplpJWno1TTPG99tjRQiddhd190-Id5kYXHrJREouYPI1CsmZw_skglb-jiIPjRKn2wLsUt0OZH6dy8yCEZQ9Nr4DxRFyJvWOcTvfwV076MYK8llqj2qTg4R8gBEmeKP-Fkgwg_U1Kwk-y9ac8jb75uR9RKAVb84SOE3A1ZCNkSQSmLLl4ZjOuk2MRE9NbRKqrYy6cjaZdHZulVB4jsL1SuAjmOtoRS38q9nZPJv22XPP-ptIBunrR1S1kK7DoGkMym9re2wBsLT1u8JoMWYRtNRYV1qYK5hwH6YpaS4C5Q7SsXDpqNhkoLLmheOooFM4Fq4dAYnHJ68ZeD3GP6G0qyK9fAA"
+    },
+    {
+      "semana": "2027-W04",
+      "titulo": "Contra el viento",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VVfS8MwEP8qI76WsJX50kcHfoApOBAfsvaaBtIkJunGKP3uXrLMOR0V8Q-CZi_3u_vldv966YmoSEHKznndkowo1gLihVbesgnIyUaA8hotW21loFomFELPLAd_K1q4gVKrypFilk_pFC1CAqJ7cvHOQS8_R6Gj529Q7BiFn9j4a8o6KbfxnKXQccqSXqH8iMrNM8UgMvT6jp5p42q1-ninHzJSNkwpkHEEx2tEKbr8p_waSn5imn0XJY-_I2GWSF-UEY5gqzdgwwD2h2nE7ZgRXdcOPKrDnpzTKTKdAcCtOg-LUyi85QOsmXSQEdNJCbsEh-yFs_yzzo7fybLbr-twX3CVRNvsfNOSoicGrNDoJu72ziTBNMxBlAcErErXGqg4NJonuIaDa44PzL4glbCxGLW2JaRgtcKU6GVMKkgnf_Amlxi8BTAhvNriu1UQbIzDJ8knh6kS2Nmg12ZxKFwIV6b4hic"
+    },
+    {
+      "semana": "2027-W05",
+      "titulo": "Flores portal",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7ZXNbsMgDMdfZfKuGWrSnnLcpD1AN2mHaQeaOB8SAQRkU1X13WcyN91hSat9XoYEseHHP0Acs4O2hByK3gfTQQJadkj-rTIO_YU1LkhF3S_GqchpYzS5Qboaw33b4R0WRpce8jRbiAWNtArJe4TLE4VUfg8Rs2USGTVmkPE5i7hTSKDWziKn13LGjqaRmupmtCYR8Unk9kEMe4wDllrFyFpcM_INX_opgaKRWqMaQnD-AIQgyX_kWFKq2V-uJRut5U8hKSMZD0-qnLHcDxEKwc48o4sBuDtEI-RZAqaqPAbqjnnyaiUWhHqLSGl1FTNnq2laiG4llccEbK8UbtndJ-_Ull9WO_4p6_4tYcf5ba3ZdM02NB3kO7DoWkMyQ3bvLRu2kR4He0-OLHlag2WNjanZ3eBBuqb7hc3CIdqoXDm6cXKgU_V0nwReOG8iFWnsN_bmsOn4JsXS-1c"
+    },
+    {
+      "semana": "2027-W06",
+      "titulo": "Setas y dientes de león",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VRLTsMwEL1KNGwrq6lYeQkSB2iRWCAWbjzElhLb2A5VVfVUHIGLMU4dfkKlIi1igRf2POf5zYwyehvQEjhUXYi2hQkY0SLhBUYRinUhNZqIoZBYNPj8ZIixsr5JT6RYJRiFrzFe6xYXWFkjA_ByNmVT-qIbJHQLZ98sUvk9Ctu7fkDx-VyOUjmQ8vAazdnFV5S-z-E8XdNjKFc3jLkeh3zffaIc4U_fTaBSwhhs-hHcXxdjJPlPOYwy-0O1jKGU7_aPXR0pEY1gax_RpwF8G8d5t3NFugm6Njn0ah1VC3wDDr225K-9hXYuB06JgH28JSBkfqZQ1qhsneESB-ma_HzI6xFdUr735PAcqPRAph2Bnyfl4BApXcnKdG_d5a5MykWZmiy9fQE"
+    },
+    {
+      "semana": "2027-W07",
+      "titulo": "Tronco ascensor",
+      "autor": "jmorher1009",
+      "codigo": "DE1-3VVtS8MwEP4rEr_W0JYNobAvCv6AOfCD7EOXXptAm8Qk3Ril_91Ll-mcUl8n4kHLPcmTJ3ft5dIRUZCMsNY61ZCIyLwBxAujJFNnuWUgrTI4sVGm9kwpKu4Qu9xU4BaigVtgShaWZEka0xhnRA2I7sn5O4Yqv0eho_ZNSvWKYvxrNUr5gMqTaXweBsqazq-OKYzR8aT5-xmdnnJzR-lsNkb5gT-9jAjjuZRQDyX45l4HhpL_hJKempKE6TSQ_kLSX6EkyYk3whJs1BqML8BuX43YHSOiytKCw2HfJ6c0RqbVANhWJ75xComrnIdlXluIiG7rGrYB9tGBWHokdjH5rNrzQZm3u37t14tKBtfwreMNyTqiwQiFMkNzb3VwNM8tDH6PIC_CMg5FBVxVAa5gL13hDRNcZgC0Vy4N3jkZwY9q8TpxIfCQREITP6709T5pv1O9k-5IYRRqTIdQQoCXL-OKSKE20gvF_bJ_BA"
+    },
+    {
+      "semana": "2027-W08",
+      "titulo": "Fin de trimestre",
+      "autor": "jmorher1009",
+      "codigo": "DE1-7VWxbsMgEP2ViK4Wip1k8dZWytQprVRVVQdinzESBgo4rRXl33vEWE6GJJ2iDHkTD949TnC62xJRkpwUrfO6IQlRrAHkS6EmJUy8FQ04bwFPfrSVQWqZUEg9sxz8G56_QqFV6UieZlM6xRMhAdknebgAdLmehJ7FXTKCn5CwyxJqjyXrQ8nyvRujPuiGchPJ9-pp_MbHHsPfvfT4709_JaSomVIg9yV4_gEoRcu75PYk2TUkKQqyQTM7lKQ9BuGsx-mLjhBKsNEbsKEAt0M1kjxLiK4qBx63Q5-c0ykqnQHArjoPjVMojPKBVkw6SIhppYQu0t1Y2qu277AhXnAVl7bufN2QfEsMWKHRZt-OWxMXpmYO9usdElbGsBpKDrXmka4B-sTL35hW2UWDmGtGFzgNmPBhe3Hki_EcJ0m0KiyACflUFmdLTvDxHI4NH32jXUrTsK_N8_BSIT8ZE9r9AQ"
+    }
+  ]
 }

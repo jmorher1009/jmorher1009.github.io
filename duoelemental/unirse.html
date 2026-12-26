@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elemental Duo — Join a game</title>
+<!--
+  Invitar con enlace (docs/AMPLIACION.md F5). Se sube como duoelemental/unirse.html a jmorher1009.github.io. El juego
+  comparte https://jmorher1009.github.io/duoelemental/unirse.html?c=ABCDE cuando semana.json lleva
+  "invitar": "https://jmorher1009.github.io/duoelemental/unirse.html". Sin servidor, sin cookies, sin analítica: todo pasa
+  en el navegador de quien abre el enlace y el código no sale de él.
+-->
+<style>
+  :root { --text: #2a2434; --muted: #6b6478; --bg: #fffaf3; --card: #ffffff; --accent: #c0567f; --leaf: #3f8a4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f4f0ff; --muted: #b4acd6; --bg: #1d1833; --card: #2a2448; --accent: #ff86b8; --leaf: #7fd28c; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.5 system-ui, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 40px 18px 64px; text-align: center; }
+  h1 { font-size: 1.6em; margin: 0 0 0.3em; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border-radius: 18px; padding: 24px 18px; margin: 24px 0;
+          box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
+  .code { font: 700 2.6em/1.1 ui-monospace, "DejaVu Sans Mono", monospace; letter-spacing: 0.18em; color: var(--accent);
+          margin: 0.2em 0 0.1em; user-select: all; }
+  .button { display: block; margin: 14px auto 0; padding: 16px 18px; max-width: 360px; border-radius: 14px;
+            font-weight: 700; font-size: 1.05em; text-decoration: none; color: #fff; background: var(--accent); border: none;
+            cursor: pointer; width: 100%; box-sizing: border-box; }
+  .button.secondary { background: var(--leaf); }
+  .button.plain { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .hidden { display: none; }
+  small { display: block; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Elemental Duo</h1>
+  <p id="lead" class="muted"></p>
+
+  <div id="invite" class="card hidden">
+    <div id="codeLabel" class="muted"></div>
+    <div id="code" class="code"></div>
+    <a id="open" class="button" href="#"></a>
+    <button id="copy" class="button plain" type="button"></button>
+    <a id="store" class="button secondary" href="https://play.google.com/store/apps/details?id=com.duoelemental"></a>
+    <small id="help" class="muted"></small>
+  </div>
+
+  <div id="nocode" class="card hidden">
+    <p id="nocodeText"></p>
+    <a id="store2" class="button secondary" href="https://play.google.com/store/apps/details?id=com.duoelemental"></a>
+  </div>
+</main>
+<script>
+(function () {
+  // Los textos, en los 6 idiomas del juego (el del navegador; si no, inglés).
+  var texts = {
+    en: { title: "Elemental Duo", lead: "A friend invites you to play together.", codeLabel: "Game code",
+          open: "Open the game and join", copy: "Copy the code", copied: "Code copied", store: "Get the game (free)",
+          help: "If the game doesn't open, open it yourself, tap «Join with code» and type the code.",
+          nocode: "This invitation has no valid game code. Ask your friend to send it again." },
+    es: { title: "Dúo Elemental", lead: "Alguien te invita a jugar en equipo.", codeLabel: "Código de la partida",
+          open: "Abrir el juego y entrar", copy: "Copiar el código", copied: "Código copiado", store: "Descargar el juego (gratis)",
+          help: "Si el juego no se abre, ábrelo tú, toca «Unirse con código» y escribe el código.",
+          nocode: "Esta invitación no lleva un código de partida válido. Pide que te la manden otra vez." },
+    fr: { title: "Duo Élémentaire", lead: "Un ami t'invite à jouer ensemble.", codeLabel: "Code de la partie",
+          open: "Ouvrir le jeu et rejoindre", copy: "Copier le code", copied: "Code copié", store: "Télécharger le jeu (gratuit)",
+          help: "Si le jeu ne s'ouvre pas, ouvre-le, touche « Rejoindre avec un code » et tape le code.",
+          nocode: "Cette invitation n'a pas de code de partie valide. Demande à ton ami de la renvoyer." },
+    de: { title: "Elementar-Duo", lead: "Jemand lädt dich zum gemeinsamen Spielen ein.", codeLabel: "Spielcode",
+          open: "Spiel öffnen und beitreten", copy: "Code kopieren", copied: "Code kopiert", store: "Spiel holen (kostenlos)",
+          help: "Wenn sich das Spiel nicht öffnet, öffne es selbst, tippe auf „Mit Code beitreten“ und gib den Code ein.",
+          nocode: "Diese Einladung hat keinen gültigen Spielcode. Bitte lass sie dir noch einmal schicken." },
+    it: { title: "Duo Elementale", lead: "Un amico ti invita a giocare insieme.", codeLabel: "Codice della partita",
+          open: "Apri il gioco ed entra", copy: "Copia il codice", copied: "Codice copiato", store: "Scarica il gioco (gratis)",
+          help: "Se il gioco non si apre, aprilo tu, tocca «Entra con un codice» e scrivi il codice.",
+          nocode: "Questo invito non ha un codice partita valido. Chiedi di rimandartelo." },
+    pt: { title: "Duo Elemental", lead: "Alguém convidou você para jogar junto.", codeLabel: "Código da partida",
+          open: "Abrir o jogo e entrar", copy: "Copiar o código", copied: "Código copiado", store: "Baixar o jogo (grátis)",
+          help: "Se o jogo não abrir, abra-o você, toque em «Entrar com código» e digite o código.",
+          nocode: "Este convite não tem um código de partida válido. Peça para enviarem de novo." }
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var t = texts[lang] || texts.en;
+  document.documentElement.lang = texts[lang] ? lang : "en";
+
+  // El mismo alfabeto que RoomCode.Alphabet (sin O/0/I/1): 5 caracteres.
+  var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var raw = (new URLSearchParams(location.search).get("c") || "").replace(/\s+/g, "").toUpperCase();
+  var valid = raw.length === 5 && raw.split("").every(function (ch) { return alphabet.indexOf(ch) >= 0; });
+
+  function set(id, text) { document.getElementById(id).textContent = text; }
+  set("title", t.title);
+  document.title = t.title;
+  set("lead", t.lead);
+  set("store", t.store);
+  set("store2", t.store);
+
+  if (!valid) {
+    set("nocodeText", t.nocode);
+    document.getElementById("nocode").classList.remove("hidden");
+    return;
+  }
+
+  set("codeLabel", t.codeLabel);
+  set("code", raw);
+  set("open", t.open);
+  set("copy", t.copy);
+  set("help", t.help);
+  document.getElementById("invite").classList.remove("hidden");
+
+  var store = "https://play.google.com/store/apps/details?id=com.duoelemental";
+  var app = "duoelemental://unirse?c=" + raw;
+  var android = /android/i.test(navigator.userAgent);
+  // En Android, intent:// abre el juego o, si no está instalado, la ficha de Play.
+  document.getElementById("open").href = android
+    ? "intent://unirse?c=" + raw + "#Intent;scheme=duoelemental;package=com.duoelemental;S.browser_fallback_url="
+      + encodeURIComponent(store) + ";end"
+    : app;
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var done = function () { set("copy", t.copied); };
+    if (navigator.clipboard) navigator.clipboard.writeText(raw).then(done, done);
+    else done();
+  });
+})();
+</script>
+</body>
+</html>
