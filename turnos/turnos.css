@@ -33,6 +33,6 @@ footer{margin-top:48px;padding-bottom:36px;font-size:15px}footer a{display:inlin
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;font-size:11px}main{max-width:none;padding:0}
 main>*{display:none}#hoja{display:block}#hoja .bs,footer{display:none}.solo{display:block;margin:0 0 4px;font-size:16px}
-.ley{margin:0 0 5px;font-size:11px}#res{margin:0 0 4px}#ano{grid-template-columns:repeat(4,1fr);gap:5px}
+.ley{margin:0 0 5px;font-size:11px}#res{margin:0 0 4px}#ano{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 2px}
 .mes{padding:3px 5px;break-inside:avoid;border-radius:4px}.mes h3{font-size:11px;margin:0}.mes table{border-spacing:1px}.mes th{font-size:8px}
-.mes td{height:20px;font-size:9px;line-height:1}.mes td b{font-size:8px}}
+.mes td{height:25px;font-size:10px;line-height:1}.mes td b{font-size:8px}}
