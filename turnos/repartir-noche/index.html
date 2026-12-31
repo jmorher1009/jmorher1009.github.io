@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repartir turnos de noche: calculadora para partir la guardia</title>
+<meta name="description" content="Pon a qué hora empieza y acaba la noche y quiénes sois. Te reparte los turnos a partes iguales y, si queréis, sortea el orden. Gratis y sin registro.">
+<link rel="canonical" href="https://jmorher1009.github.io/turnos/repartir-noche/">
+<meta property="og:title" content="Repartir turnos de noche">
+<meta property="og:description" content="Parte la guardia a partes iguales y sortea el orden.">
+<meta property="og:url" content="https://jmorher1009.github.io/turnos/repartir-noche/">
+<link rel="stylesheet" href="/turnos/turnos.css">
+</head>
+<body><main>
+<h1>Repartir turnos de noche</h1>
+<p>Parte la guardia a partes iguales entre los que estéis y sortea el orden si no os ponéis de acuerdo.</p>
+<form id="f" onsubmit="return false">
+<label>Empieza a las<input id="de" type="time" value="23:00"></label>
+<label>Acaba a las<input id="a" type="time" value="07:00"></label>
+<label style="grid-column:1/-1">Quiénes sois, uno por línea<textarea id="q" rows="4">Persona 1
+Persona 2
+Persona 3</textarea></label>
+</form>
+<p id="err" class="err" role="alert" hidden></p>
+<section id="hoja"><p id="res" aria-live="polite"></p><ol class="rep" id="l"></ol>
+<div class="bs"><button class="x" id="so">Sortear el orden</button><button id="co">Copiar el reparto</button></div></section>
+<section>
+<h2>Cómo reparte</h2>
+<p>Cuenta los minutos de la noche y los divide entre todos. Si no salen exactos, los minutos que sobran van de uno en uno a los primeros turnos. Así nadie hace más de un minuto extra.</p>
+<h2>Cuánto toca a cada uno en una noche de 8 horas</h2>
+<table class="tab"><thead><tr><th>Personas</th><th>Turno de cada una</th></tr></thead><tbody>
+<tr><td>2</td><td>4 horas</td></tr><tr><td>3</td><td>2 horas y 40 minutos</td></tr><tr><td>4</td><td>2 horas</td></tr><tr><td>5</td><td>1 hora y 36 minutos</td></tr><tr><td>6</td><td>1 hora y 20 minutos</td></tr></tbody></table>
+<h2>Para que sea justo cada semana</h2>
+<p>Los turnos del medio parten el sueño y suelen ser los peores. Si repetís la misma gente, mejor id rotando el orden que sortearlo cada noche.</p>
+<p>Los nombres no se envían ni se guardan. Las normas de descanso de tu trabajo van por delante de este reparto.</p>
+<p>¿Quieres ver todo tu año? Haz tu <a href="/turnos/">calendario de turnos 2027</a>.</p>
+</section>
+</main>
+<footer><a href="/turnos/">Calendario de turnos</a><a href="/">chema.dev</a></footer>
+<script src="/turnos/turnos.js"></script>
+<script>
+const $=i=>document.getElementById(i);let r=null,q=[];
+const dur=m=>(m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'');
+function pintar(){
+ q=$('q').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ r=Turnos.repartir($('de').value,$('a').value,q.length);
+ const m=!q.length?'Escribe al menos un nombre.':!r?'Revisa las horas: falta alguna, o sois demasiados para tan poco rato.':'';
+ $('err').textContent=m;$('err').hidden=!m;$('hoja').hidden=!!m;if(m)return;
+ $('res').textContent=q.length===1?'Te toca entera.':'Tocan '+dur(r[r.length-1].min).trim()+' por persona'+(r[0].min!==r[r.length-1].min?', más un minuto para los primeros.':'.');
+ $('l').replaceChildren(...r.map((x,i)=>{const l=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');s.textContent=q[i];b.textContent=x.de+' – '+x.a;l.append(s,b);return l}));
+}
+$('f').addEventListener('input',pintar);
+$('so').onclick=()=>{for(let i=q.length-1;i>0;i--){const j=Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/2**32*(i+1));[q[i],q[j]]=[q[j],q[i]]}$('q').value=q.join('\n');pintar()};
+$('co').onclick=async()=>{const b=$('co'),t=b.textContent;try{await navigator.clipboard.writeText(r.map((x,i)=>x.de+' – '+x.a+'  '+q[i]).join('\n'));b.textContent='Copiado'}catch{b.textContent='No se ha podido copiar'}setTimeout(()=>b.textContent=t,2000)};
+pintar();
+</script>
+</body></html>
